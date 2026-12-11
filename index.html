@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nicolas Sousa: desenvolvedor Python júnior para sistemas web</title>
+<meta name="description" content="Sete projetos explicados por dentro, em Python, Java, Rust e JavaScript: o problema, como o código resolve, as rotas da API e o resultado.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nicolas Sousa: desenvolvedor Python júnior para sistemas web">
+<meta property="og:description" content="Sete projetos explicados por dentro: o problema, o código e o resultado.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#18191b">
+<!-- <link rel="canonical" href="https://[domínio do portfólio]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/moments/marquee-row/moment.css">
+<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<!-- page CSS: só o que fica dentro de um visual e o kit não tem -->
+<style>
+  /* hero: a cena 3D é o fundo da moldura; a janela de repositórios e o cartão ficam por cima */
+  .hero__art > .hero3d { position: absolute; inset: 0; z-index: 0; }
+  .hero__art > .hero3d canvas { display: block; width: 100% !important; height: 100% !important; }
+  .hero__art > .ly-piece { z-index: 1; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 340px; }
+  .hero__art > .loop-pause { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
+  /* capítulos: a moldura da tela ocupa o resto da primeira tela */
+  .chapter .group > .frame { margin-top: var(--s-7); }
+  /* a janela (fragmento) mantém o texto claro da página dentro da moldura iluminada */
+  .frame--lit > .stage { --ink: var(--p-ink); --muted: var(--p-muted); }
+  /* telas reais: a imagem cobre a moldura a partir do canto de cima */
+  .chapter .frame--photo { min-height: min(360px, 40svh); border: 1px solid var(--line); }
+  .chapter .frame--photo > picture { position: absolute; inset: 0; }
+  .chapter .frame--photo > picture > img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top left; }
+  .frame--dg { padding: var(--s-6); }
+  .frame--dg > .dg { width: 100%; height: 100%; }
+  /* nós dos diagramas claros sobre a moldura iluminada, com a tinta escura dela */
+  .frame--lit .dg { --frag: #f5f7fa; }
+  /* código: as linhas longas quebram dentro da janela, nunca saem dela */
+  .chapter .ui-code__pre .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .close--word .close__word { line-height: 1; padding-top: .04em; }
+  #planilha .mo-la__sub { color: var(--ink); }
+  .planilha-rows { margin-top: var(--s-6); max-width: 760px; }
+  @media (min-width: 1024px) { .planilha-phone { display: none; } }
+  .planilha-rows > li { grid-template-columns: 10rem minmax(0, 1fr); }
+  .planilha-rows .rows__name { grid-column: 1; }
+  @media (max-width: 639px) {
+    .chapter { --hm: 2; }
+    .chapter .how > .span-5 { display: none; }
+    .stack { --hm: 2; }
+    .planilha-rows > li { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* rótulos dos diagramas na tinta do fundo iluminado */
+  .frame--dg .dg-node--tile .dg-cap__l, .frame--dg .dg-node--tile .dg-cap__s { color: var(--ground-ink); }
+  .frame--dg .dg-node--core .dg-cap--in .dg-cap__l, .frame--dg .dg-node--core .dg-cap--in .dg-cap__s { color: var(--p-ink); }
+  /* a moldura de código desce até o pé da tela */
+  @media (min-width: 1024px) { .chapter .how .frame--split { height: 100%; } }
+  .tool-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); align-content: start; }
+  .tool-grid li { display: grid; justify-items: start; gap: var(--s-2); font-size: var(--t-small); }
+  @media (max-width: 639px) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); margin-top: var(--s-6); } }
+  .chapter .facts4 > div { display: grid; gap: var(--s-2); align-content: start; }
+  .chapter .facts4 { margin-top: var(--s-6); }
+  .chapter .how ol { margin: var(--s-4) 0 0; padding: 0; list-style-position: inside; display: grid; gap: var(--s-2); }
+  .chapter .how .rows { margin-top: var(--s-6); }
+  .chapter .how .rows code { font-family: var(--font-mono); font-size: 14px; }
+  .chapter .how .rows .rows__value { color: var(--muted); font-size: 14px; white-space: normal; text-align: right; }
+  @media (max-width: 639px) { .chapter .how .rows > li { grid-template-columns: minmax(0, 1fr); } .chapter .how .rows .rows__value { grid-column: 1; grid-row: auto; text-align: left; } }
+  /* tablet: como funciona lado a lado, para o capítulo caber em duas telas */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .chapter .how { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .chapter .how > * { grid-column: auto; }
+    .chapter .how { margin-top: var(--s-6); }
+    .chapter .how .frame--split { --ratio: 100%; }
+    .chapter .how ol { gap: var(--s-1); }
+    .chapter .how .rows { margin-top: var(--s-4); }
+    .chapter .how .rows > li { padding-block: var(--s-3); }
+  }
+  .stack .skills > li { grid-template-columns: 9rem minmax(0, 1fr); }
+  .stack .skills .rows__name { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- type: software (portfólio de desenvolvedor)
+     deal: hero collage (+ cena 3D pedida pelo cliente no fundo da moldura), nav nav-mega, close close-word,
+           footer footer-dark, rhythm dark-band (TaskFlow), buttons solid, mark arc, ground sky,
+           palette graphite-safety-orange, type reddit, radius sharp
+     moments: letters-assemble (#planilha), marquee-row (#stack, última linha)
+     Cada projeto é um chapter de duas telas (g2): o que é e o antes/depois sobre a tela; como funciona,
+     rotas e o trecho de código que explica a lógica. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nicolas Sousa</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#forecast">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Python</p>
+              <a href="#forecast">Forecast SST<span>Orçamento de SST com aprovação</span></a>
+              <a href="#nova">NOVA<span>Assistente com voz e IA</span></a>
+              <a href="#inspecao">Inspeção de Incêndio<span>Checklist por QR code</span></a>
+              <a href="#taskflow">TaskFlow<span>Kanban com API REST</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Java, Rust e JavaScript</p>
+              <a href="#veiculos">Sistema de Veículos<span>API de estoque em Spring</span></a>
+              <a href="#megastore">MegaStore Search<span>Busca em catálogo com Rust</span></a>
+              <a href="#pokedex">Pokédex Anos 90<span>Cards a partir de uma API</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#forecast">
+              <div class="panel"><img class="frame__img" src="img/forecast-validador-640.webp" alt="Fila de aprovações do Forecast SST" loading="lazy"></div>
+              <span class="t-card">Forecast SST</span>
+              <span class="t-small muted">Refeito em 6 Blueprints e 45 testes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contato</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: collage. A moldura tem a cena 3D (o único efeito da página) como fundo; a janela mostra os repositórios. -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Desenvolvedor Python júnior para sistemas web</h1>
+        <p class="hero__lead">Transformo processos manuais em sistemas com Flask, tempo real e testes. Abaixo, 7 projetos abertos por dentro: o problema, o código e o resultado.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#forecast">Ver os projetos</a></div>
+        <p class="hero__proof">Python, Java, Rust e JavaScript, em projetos de trabalho, faculdade e estudo.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Lista dos sete repositórios e o resultado do pytest do Forecast SST, sobre barras de um forecast em 3D">
+        <div class="hero3d" data-hero-3d aria-hidden="true"></div>
+        <div class="ly-piece ly-piece--main" aria-hidden="true" data-ui-still>
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Aberto" data-work="Rodando" data-done="Testado">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">GitHub <i>/</i> <b>Nicolassousa-jpg</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Projetos<em>7</em></span>
+                <span class="ui-win__nav">Python<em>4</em></span>
+                <span class="ui-win__nav">Java<em>1</em></span>
+                <span class="ui-win__nav">Rust<em>1</em></span>
+                <span class="ui-win__nav">JavaScript<em>1</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Projeto</span><span>O que faz</span><span>Estado</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">FS</span><span class="ui-win__who">Forecast SST</span><span class="ui-win__sub">Orçamento de SST · Flask</span><span class="ui-win__st is-done" data-st>45 testes</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">NV</span><span class="ui-win__who">NOVA</span><span class="ui-win__sub">Assistente com IA · Flask</span><span class="ui-win__st" data-st>Groq</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">IN</span><span class="ui-win__who">Inspeção</span><span class="ui-win__sub">Extintores por QR · Flask</span><span class="ui-win__st" data-st>38 testes</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TF</span><span class="ui-win__who">TaskFlow</span><span class="ui-win__sub">Kanban e API · Flask</span><span class="ui-win__st is-done" data-st>14 testes</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SV</span><span class="ui-win__who">Veículos</span><span class="ui-win__sub">API de estoque · Spring</span><span class="ui-win__st" data-st>15 rotas</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MS</span><span class="ui-win__who">MegaStore</span><span class="ui-win__sub">Busca em catálogo · Rust</span><span class="ui-win__st is-done" data-st>3 testes</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">PK</span><span class="ui-win__who">Pokédex</span><span class="ui-win__sub">Cards da PokéAPI · JS</span><span class="ui-win__st" data-st>493 cards</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note" aria-hidden="true" data-ui-still>
+          <div class="ui ui-notify" data-ui="notify">
+            <ul class="ui-notify__list" data-notify-list>
+              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">pytest · forecast-sst<time>CI</time></span><span class="ui-note__body">45 passed, Sheets simulado em memória</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <button class="loop-pause" type="button" data-scene-pause aria-pressed="false" aria-label="Pausar a cena 3D"></button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 1. FORECAST SST -->
+  <section class="section g2 chapter" id="forecast" aria-labelledby="forecast-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="forecast-h">Forecast SST, o orçamento de SST com aprovação</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Supervisores, gerentes e um validador planejam mês a mês o orçamento de Saúde e Segurança de cada unidade de uma operação logística.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/forecast-sst" target="_blank" rel="noopener">Ver código do Forecast SST</a>
+          </div>
+        </div>
+        <div class="frame frame--photo fill"><picture><source srcset="img/forecast-tempo-real-still.webp" media="(prefers-reduced-motion: reduce)"><img class="frame__img shot-img" src="img/forecast-tempo-real.webp" srcset="img/forecast-tempo-real-640.webp 640w, img/forecast-tempo-real.webp 1280w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Proposta do supervisor chegando em tempo real na fila do validador" width="1280" height="676" loading="lazy"></picture></div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Forecast em planilhas soltas, sem aprovação nem histórico de quem mudou o quê.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>Cada mudança vira uma proposta que o validador aprova ou rejeita na hora.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Flask em 6 Blueprints, Socket.IO, gspread e pytest.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>4 perfis, auditoria de cada mudança e 45 testes no CI.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>O supervisor edita os meses do seu CAD e escreve uma justificativa.</li>
+              <li>A rota grava a proposta como pendente e avisa o validador pelo Socket.IO.</li>
+              <li>Aprovada, o valor entra na planilha e a auditoria guarda antes e depois.</li>
+              <li>Leituras usam cache com TTL e retry quando a cota do Google estoura.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>POST /api/forecast/update</code></span><span class="rows__value">envia a proposta</span></li>
+              <li><span class="rows__name"><code>GET /api/approvals</code></span><span class="rows__value">fila do validador</span></li>
+              <li><span class="rows__name"><code>POST /api/approvals/action</code></span><span class="rows__value">aprova ou rejeita</span></li>
+              <li><span class="rows__name"><code>GET /api/forecast</code></span><span class="rows__value">forecast do usuário</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>cache.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>retry</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="294"><span class="k">while</span> attempt &lt; max_attempts:</span>
+<span class="ui-code__ln" data-n="296">        <span class="k">return</span> <span class="f">fn</span>(*args, **kwargs)</span>
+<span class="ui-code__ln is-mark" data-n="304">        status <span class="k">in</span> (<span class="n">429</span>, <span class="n">503</span>, <span class="n">500</span>, <span class="n">502</span>, <span class="n">504</span>)</span>
+<span class="ui-code__ln" data-n="311">    <span class="k">if not</span> is_quota:</span>
+<span class="ui-code__ln" data-n="312">        <span class="k">raise</span></span>
+<span class="ui-code__ln" data-n="314" data-note="Conta a tentativa e desiste no limite.">    attempt += <span class="n">1</span></span>
+<span class="ui-code__ln" data-n="323" data-note="Espera dobra a cada tentativa, com jitter.">    delay = base_delay * (<span class="n">2</span> ** (attempt - <span class="n">1</span>)) + _random.<span class="f">uniform</span>(<span class="n">0</span>, <span class="n">1</span>)</span>
+<span class="ui-code__ln" data-n="328">    time.<span class="f">sleep</span>(delay)</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Só repete erros de cota e de servidor.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NOVA -->
+  <section class="section g2 chapter" id="nova" aria-labelledby="nova-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="nova-h">NOVA, assistente pessoal por voz e texto</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Conversa em português, consulta clima, agenda, e-mail e recados do WhatsApp, guarda o que você conta sobre si e manda um briefing no horário marcado.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/nova_assistent" target="_blank" rel="noopener">Ver código da NOVA</a>
+          </div>
+        </div>
+        <div class="frame frame--lit frame--dg fill">
+          <div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"Um pedido por voz chega ao modelo da Groq, que chama em paralelo as ferramentas de clima, agenda e e-mail e a memória.","input":{"label":"Pedido","icon":"ui:mic","sub":"voz ou texto"},"core":{"label":"Groq","icon":"ui:bot","sub":"Llama 3.3"},"lanes":[{"label":"Clima","icon":"ui:cloud-sun","done":true,"sub":"get_weather"},{"label":"Agenda e e-mail","icon":"gmail","done":true,"sub":"APIs do Google"},{"label":"Memória","icon":"ui:brain","done":true,"sub":"manage_memory"}]}</script></div>
+        </div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Clima, agenda, e-mails e recados ficavam espalhados em aplicativos diferentes.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>Um modelo da Groq escolhe a ferramenta certa e responde em uma frase.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Flask, Socket.IO, Groq, APIs do Google, WhatsApp e síntese de voz.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>Saudações, datas e contas simples respondidas sem chamar a IA, economizando tokens.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>A fala ou o texto chega pelo Socket.IO, nos eventos de voz e de texto.</li>
+              <li>Um matcher local responde saudações, horas e cálculos sem gastar tokens.</li>
+              <li>O resto vai à Groq com 7 ferramentas: memória, clima, e-mail, agenda, WhatsApp, briefing e tela.</li>
+              <li>Se um modelo bate no limite, a chamada passa para o próximo da lista.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>socket voice_command</code></span><span class="rows__value">recebe o pedido falado</span></li>
+              <li><span class="rows__name"><code>GET /weather</code></span><span class="rows__value">clima atual</span></li>
+              <li><span class="rows__name"><code>GET /gmail</code></span><span class="rows__value">e-mails não lidos</span></li>
+              <li><span class="rows__name"><code>POST /api/tts/speak</code></span><span class="rows__value">gera a voz da resposta</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>routes/ai.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>fallback</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="338"><span class="k">for</span> model <span class="k">in</span> models:</span>
+<span class="ui-code__ln" data-n="339">    <span class="k">try</span>:</span>
+<span class="ui-code__ln is-mark" data-n="351">        response = client.chat.completions.<span class="f">create</span>(**kwargs)</span>
+<span class="ui-code__ln" data-n="353">        <span class="k">return</span> response, model</span>
+<span class="ui-code__ln" data-n="355" data-note="Capturou o limite de uso do modelo.">    <span class="k">except</span> RateLimitError <span class="k">as</span> e:</span>
+<span class="ui-code__ln" data-n="357">        last_err = e</span>
+<span class="ui-code__ln" data-n="358" data-note="Tenta o próximo modelo da lista.">        <span class="k">continue</span></span>
+<span class="ui-code__ln" data-n="361"><span class="k">raise</span> last_err</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Chama o modelo com as ferramentas.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSPEÇÃO DE INCÊNDIO -->
+  <section class="section g2 chapter" id="inspecao" aria-labelledby="inspecao-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="inspecao-h">Inspeção de incêndio feita pelo celular</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Cada extintor, hidrante e saída de emergência tem um QR code. A brigada escaneia, responde o checklist e o problema entra no painel com prazo.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/acme-inspecao" target="_blank" rel="noopener">Ver código da Inspeção</a>
+          </div>
+        </div>
+        <div class="frame frame--lit frame--dg fill">
+          <div class="dg" data-diagram><script type="application/json">{"layout":"free","alt":"O QR code do equipamento abre o checklist; a resposta vai para o Google Sheets e um problema entra no painel de críticos ou de recargas.","nodes":[{"id":"qr","label":"QR code","icon":"ui:qr-code","meta":"no equipamento","at":[0.12,0.5],"atCompact":[0.5,0.12]},{"id":"chk","label":"Checklist","icon":"ui:clipboard-check","meta":"no celular","at":[0.38,0.5],"atCompact":[0.5,0.38]},{"id":"sh","label":"Google Sheets","icon":"google-sheets","meta":"inspeções","at":[0.64,0.5],"atCompact":[0.5,0.62]},{"id":"crit","label":"Críticos","icon":"ui:triangle-alert","done":true,"at":[0.88,0.28],"atCompact":[0.27,0.88]},{"id":"rec","label":"Recargas","icon":"ui:calendar-clock","done":true,"at":[0.88,0.72],"atCompact":[0.73,0.88]}],"edges":[{"from":"qr","to":"chk"},{"from":"chk","to":"sh"},{"from":"sh","to":"crit","curve":"elbow"},{"from":"sh","to":"rec","curve":"elbow"}]}</script></div>
+        </div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Saber quais equipamentos estão vencidos ou com defeito sem percorrer o prédio.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>QR code em cada equipamento e checklist no celular, gravado no Google Sheets.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Flask, gspread e Google Sheets, com painéis que exportam CSV.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>85 rotas em três módulos, com problemas por prazo, recargas e relatórios.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>O QR code abre a página do equipamento, com o histórico dele.</li>
+              <li>A brigada responde o checklist e a rota grava a inspeção na planilha.</li>
+              <li>Um problema relatado ganha criticidade pelas palavras da descrição.</li>
+              <li>Os painéis listam itens críticos, recargas e problemas por prazo.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>GET /scan</code></span><span class="rows__value">leitor de QR code</span></li>
+              <li><span class="rows__name"><code>POST /extintor/&lt;id&gt;/inspecao</code></span><span class="rows__value">grava a inspeção</span></li>
+              <li><span class="rows__name"><code>POST /problema</code></span><span class="rows__value">registra um problema</span></li>
+              <li><span class="rows__name"><code>GET /dashboard/criticos</code></span><span class="rows__value">itens críticos</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>app.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>criticidade</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="307">txt = <span class="s">f"{tipo_problema or ''} {descricao or ''}"</span>.<span class="f">upper</span>()</span>
+<span class="ui-code__ln is-mark" data-n="344"><span class="k">for</span> r <span class="k">in</span> regras_critica:</span>
+<span class="ui-code__ln" data-n="345">    <span class="k">if</span> r <span class="k">in</span> txt:</span>
+<span class="ui-code__ln" data-n="346">        <span class="k">return</span> <span class="s">"CRÍTICA"</span></span>
+<span class="ui-code__ln" data-n="348" data-note="Quebrado, rompido ou faltando: ALTA."><span class="k">for</span> r <span class="k">in</span> regras_alta:</span>
+<span class="ui-code__ln" data-n="350">        <span class="k">return</span> <span class="s">"ALTA"</span></span>
+<span class="ui-code__ln" data-n="354">        <span class="k">return</span> <span class="s">"MÉDIA"</span></span>
+<span class="ui-code__ln" data-n="356" data-note="Sem palavra de risco: BAIXA."><span class="k">return</span> <span class="s">"BAIXA"</span></span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Despressurizado ou saída bloqueada: CRÍTICA.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TASKFLOW (dark-band: a faixa de fundo invertido no meio da página) -->
+  <section class="section g2 chapter ground-inverse" id="taskflow" aria-labelledby="taskflow-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="taskflow-h">TaskFlow organiza tarefas operacionais em Kanban</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Projeto de Engenharia de Software para uma equipe de logística: quadro A Fazer, Em Progresso e Concluído, API REST e indicadores da equipe.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/taskflow-sst" target="_blank" rel="noopener">Ver código do TaskFlow</a>
+          </div>
+        </div>
+        <div class="frame frame--photo fill"><picture><img class="frame__img shot-img" src="img/taskflow.webp" srcset="img/taskflow-640.webp 640w, img/taskflow.webp 1280w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Quadro Kanban do TaskFlow com tarefas de segurança nas três colunas" width="1280" height="800" loading="lazy"></picture></div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Tarefas controladas em planilhas soltas, sem prioridade nem responsável.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>Quadro com arrastar e soltar sobre uma API REST de tarefas.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Flask, SQLAlchemy, SQLite, JavaScript puro, pytest e GitHub Actions.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>14 testes e um painel de indicadores pedido no meio do projeto.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>Ao soltar o cartão em outra coluna, o front envia um PATCH com o novo status.</li>
+              <li>A rota confere status e prioridade contra listas fixas antes de salvar.</li>
+              <li>O painel soma tarefas por status e conta as críticas em aberto.</li>
+              <li>Os testes rodam com um banco SQLite em memória a cada execução.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>GET /api/tasks?status=</code></span><span class="rows__value">lista com filtros</span></li>
+              <li><span class="rows__name"><code>POST /api/tasks</code></span><span class="rows__value">cria uma tarefa</span></li>
+              <li><span class="rows__name"><code>PATCH /api/tasks/&lt;id&gt;</code></span><span class="rows__value">move ou edita</span></li>
+              <li><span class="rows__name"><code>GET /api/dashboard</code></span><span class="rows__value">indicadores da equipe</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>src/routes.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>painel</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="136">all_tasks = Task.query.<span class="f">all</span>()</span>
+<span class="ui-code__ln" data-n="138">by_status = {status: <span class="n">0</span> <span class="k">for</span> status <span class="k">in</span> STATUS_VALUES}</span>
+<span class="ui-code__ln is-mark" data-n="141"><span class="k">for</span> task <span class="k">in</span> all_tasks:</span>
+<span class="ui-code__ln" data-n="142">    by_status[task.status] = by_status.<span class="f">get</span>(task.status, <span class="n">0</span>) + <span class="n">1</span></span>
+<span class="ui-code__ln" data-n="145" data-note="Conta as críticas ainda abertas.">open_critical = <span class="f">sum</span>(</span>
+<span class="ui-code__ln" data-n="146">    <span class="n">1</span> <span class="k">for</span> t <span class="k">in</span> all_tasks <span class="k">if</span> t.priority == <span class="s">"Crítica"</span> <span class="k">and</span> t.status != <span class="s">"Concluído"</span></span>
+<span class="ui-code__ln" data-n="149" data-note="Devolve tudo em um JSON só."><span class="k">return</span> <span class="f">jsonify</span>(</span>
+<span class="ui-code__ln" data-n="153">    open_critical_tasks=open_critical,</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Soma as tarefas por coluna.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SISTEMA DE VEÍCULOS -->
+  <section class="section g2 chapter" id="veiculos" aria-labelledby="veiculos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="veiculos-h">API de estoque para uma concessionária</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>CRUD em Java com Spring Boot: marcas, modelos e veículos, com uma busca que combina marca, modelo, ano, faixa de preço e status.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/sistema-veiculos" target="_blank" rel="noopener">Ver código do Sistema de Veículos</a>
+          </div>
+        </div>
+        <div class="frame frame--hero frame--lit fill">
+          <div class="stage stage--fade-br">
+            <div class="at-corner wide" style="--w: 960px; --ax: 48px; --ay: 48px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-term__title">sistema-veiculos</span>
+                  <span class="ui-meta">bash</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-term__branch">main</span>
+                </div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">api</span></span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>curl /api/veiculos/filtrar?ano=2022</span></div>
+                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 de 3 veículos</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Onix 1.0 · prata</span><span class="ui-term__n">DISPONIVEL</span><span class="ui-term__t">2022</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">HB20 Sense · branco</span><span class="ui-term__n">RESERVADO</span><span class="ui-term__t">2022</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Argo Drive · cinza</span><span class="ui-term__n">DISPONIVEL</span><span class="ui-term__t">2022</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Status</span><span class="ui-term__val">200 OK</span><span class="ui-term__dim">(JSON)</span></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Filtros vazios ignorados</b><span class="ui-term__dim">marca, preço, status</span></div>
+                    <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">api</span></span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Achar no estoque o carro certo cruzando vários critérios ao mesmo tempo.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>Uma consulta JPQL em que cada filtro vazio é simplesmente ignorado.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Java 17, Spring Boot 3.2, Spring Data JPA, MySQL 8 e Lombok.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>15 rotas REST em três controllers, com preço em BigDecimal.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>O controller recebe a requisição e repassa ao service.</li>
+              <li>O service aplica a regra e chama o repositório do Spring Data.</li>
+              <li>Veículo pertence a um modelo, que pertence a uma marca.</li>
+              <li>O status fica gravado como texto: DISPONIVEL, VENDIDO ou RESERVADO.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>GET /api/veiculos/filtrar</code></span><span class="rows__value">busca combinada</span></li>
+              <li><span class="rows__name"><code>POST /api/veiculos</code></span><span class="rows__value">cadastra um veículo</span></li>
+              <li><span class="rows__name"><code>PUT /api/veiculos/{id}</code></span><span class="rows__value">atualiza</span></li>
+              <li><span class="rows__name"><code>GET /api/modelos/marca/{id}</code></span><span class="rows__value">modelos de uma marca</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">JV</i>VeiculoRepository.java</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>JPQL</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="17"><span class="k">SELECT</span> v <span class="k">FROM</span> Veiculo v</span>
+<span class="ui-code__ln is-mark" data-n="18"><span class="k">WHERE</span> (:marcaId <span class="k">IS NULL OR</span> v.modelo.marca.id = :marcaId)</span>
+<span class="ui-code__ln" data-n="19">  <span class="k">AND</span> (:modeloId <span class="k">IS NULL OR</span> v.modelo.id = :modeloId)</span>
+<span class="ui-code__ln" data-n="20">  <span class="k">AND</span> (:ano <span class="k">IS NULL OR</span> v.ano = :ano)</span>
+<span class="ui-code__ln" data-n="21" data-note="Faixa de preço com mínimo e máximo.">  <span class="k">AND</span> (:precoMin <span class="k">IS NULL OR</span> v.preco &gt;= :precoMin)</span>
+<span class="ui-code__ln" data-n="22">  <span class="k">AND</span> (:precoMax <span class="k">IS NULL OR</span> v.preco &lt;= :precoMax)</span>
+<span class="ui-code__ln" data-n="23" data-note="Status vem do enum StatusVeiculo.">  <span class="k">AND</span> (:status <span class="k">IS NULL OR</span> v.status = :status)</span>
+<span class="ui-code__ln" data-n="25">List&lt;Veiculo&gt; <span class="f">filtrar</span>(</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Filtro nulo vira verdadeiro e sai da busca.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MEGASTORE SEARCH -->
+  <section class="section g2 chapter" id="megastore" aria-labelledby="megastore-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="megastore-h">MegaStore Search busca produtos em Rust</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Programa de terminal que guarda um catálogo num HashMap e busca por nome, por categoria ou por preço mínimo, sem nenhuma dependência externa.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/megastore_search-rust" target="_blank" rel="noopener">Ver código do MegaStore Search</a>
+          </div>
+        </div>
+        <div class="frame frame--hero frame--lit fill">
+          <div class="stage stage--fade-br">
+            <div class="at-corner wide" style="--w: 960px; --ax: 48px; --ay: 48px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-term__title">megastore-search</span>
+                  <span class="ui-meta">bash</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-term__branch">main</span>
+                </div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">megastore</span></span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>cargo test</span></div>
+                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 de 3 testes</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">teste_busca</span><span class="ui-term__n">ok</span><span class="ui-term__t">HashMap</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">teste_nao_encontrado</span><span class="ui-term__n">ok</span><span class="ui-term__t">None</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">teste_filtro_preco</span><span class="ui-term__n">ok</span><span class="ui-term__t">&gt;= 100</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">test result</span><span class="ui-term__val">ok. 3 passed</span><span class="ui-term__dim">0 failed</span></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Concluído</b><span class="ui-term__dim">tests/integration_test.rs</span></div>
+                    <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">megastore</span></span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Um e-commerce precisa achar produtos rápido, mesmo com catálogo grande.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>Produtos indexados pelo nome num HashMap; os filtros percorrem os valores.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Rust 2024, Cargo e só a biblioteca padrão.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>Busca exata em tempo constante. Os testes ainda checam a lógica isolada, não as funções do menu.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>O main monta o HashMap usando o nome do produto como chave.</li>
+              <li>Um menu em loop lê a opção digitada no terminal.</li>
+              <li>Nome e categoria são comparados em minúsculas; o preço filtra pelo mínimo.</li>
+              <li>O próximo passo é um índice por categoria para não varrer tudo.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>buscar_nome()</code></span><span class="rows__value">trecho do nome</span></li>
+              <li><span class="rows__name"><code>buscar_categoria()</code></span><span class="rows__value">categoria exata</span></li>
+              <li><span class="rows__name"><code>filtrar_preco()</code></span><span class="rows__value">preço mínimo</span></li>
+              <li><span class="rows__name"><code>Produto::novo()</code></span><span class="rows__value">cria o produto</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">RS</i>src/main.rs</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>busca</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="50"><span class="k">fn</span> <span class="f">buscar_nome</span>(produtos: &amp;HashMap&lt;String, Produto&gt;) {</span>
+<span class="ui-code__ln" data-n="53">    <span class="k">let mut</span> busca = String::<span class="f">new</span>();</span>
+<span class="ui-code__ln is-mark" data-n="54">    io::<span class="f">stdin</span>().<span class="f">read_line</span>(&amp;<span class="k">mut</span> busca).<span class="f">unwrap</span>();</span>
+<span class="ui-code__ln" data-n="55" data-note="Ignora maiúsculas e espaços.">    <span class="k">let</span> busca = busca.<span class="f">trim</span>().<span class="f">to_lowercase</span>();</span>
+<span class="ui-code__ln" data-n="59">    <span class="k">for</span> produto <span class="k">in</span> produtos.<span class="f">values</span>() {</span>
+<span class="ui-code__ln" data-n="60" data-note="Acha o produto por um trecho do nome.">        <span class="k">if</span> produto.nome.<span class="f">to_lowercase</span>().<span class="f">contains</span>(&amp;busca) {</span>
+<span class="ui-code__ln" data-n="62">                <span class="s">"Nome: {} | Preço: R${} | Categoria: {}"</span>,</span>
+<span class="ui-code__ln" data-n="67">}</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Lê o termo digitado no terminal.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. POKÉDEX ANOS 90 -->
+  <section class="section g2 chapter" id="pokedex" aria-labelledby="pokedex-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <h2 class="span-5" id="pokedex-h">Pokédex Anos 90 monta cards a partir da PokéAPI</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>Trabalho de Front-End em HTML, CSS e JavaScript puro: o HTML tem só uma div vazia e cada um dos 493 cards nasce do JavaScript.</p>
+            <a class="link" href="https://github.com/Nicolassousa-jpg/pokedex-anos-90" target="_blank" rel="noopener">Ver código da Pokédex</a>
+          </div>
+        </div>
+        <div class="frame frame--photo fill"><picture><img class="frame__img shot-img" src="img/pokedex.webp" srcset="img/pokedex-640.webp 640w, img/pokedex.webp 1280w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Grade de cards da Pokédex com imagem, tipos e atributos de cada personagem" width="1280" height="800" loading="lazy"></picture></div>
+        <div class="grid facts4">
+          <div class="span-3"><p class="t-label">Problema</p><p>Consumir uma API pública e montar toda a interface sem framework.</p></div>
+          <div class="span-3"><p class="t-label">Solução</p><p>fetch encadeado: primeiro a lista, depois os detalhes de cada personagem em paralelo.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>HTML5, CSS3, JavaScript puro, PokéAPI e localStorage.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>Busca, filtro por tipo, páginas de 20 em 20 e favoritos salvos no navegador.</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top how">
+          <div class="span-5">
+            <p class="t-label">Como funciona</p>
+            <ol>
+              <li>A primeira chamada traz 20 nomes e as URLs de detalhe.</li>
+              <li>Promise.all busca os 20 detalhes ao mesmo tempo.</li>
+              <li>Cada card é criado com createElement; um Set evita cards repetidos.</li>
+              <li>Os filtros escondem cards carregados; a busca vai à API quando não acha.</li>
+            </ol>
+            <ul class="rows">
+              <li><span class="rows__name"><code>GET /pokemon?limit=20&amp;offset=N</code></span><span class="rows__value">uma página</span></li>
+              <li><span class="rows__name"><code>GET /pokemon/{nome ou id}</code></span><span class="rows__value">detalhes</span></li>
+              <li><span class="rows__name"><code>localStorage</code></span><span class="rows__value">favoritos</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 560px; --ay: 40px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>js/script.js</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>API</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="70"><span class="f">buscarJson</span>(URL_API + <span class="s">"?limit="</span> + quantidade + <span class="s">"&amp;offset="</span> + offset)</span>
+<span class="ui-code__ln is-mark" data-n="75">    <span class="k">const</span> requisicoes = lista.results.<span class="f">map</span>(<span class="k">function</span> (item) {</span>
+<span class="ui-code__ln" data-n="76">        <span class="k">return</span> <span class="f">buscarJson</span>(item.url);</span>
+<span class="ui-code__ln" data-n="78" data-note="As 20 requisições rodam em paralelo.">    <span class="k">return</span> Promise.<span class="f">all</span>(requisicoes);</span>
+<span class="ui-code__ln" data-n="83">    pokemons.<span class="f">forEach</span>(<span class="k">function</span> (pokemon) {</span>
+<span class="ui-code__ln" data-n="84">        <span class="f">adicionarCard</span>(pokemon);</span>
+<span class="ui-code__ln" data-n="86" data-note="Avança a página para o próximo clique.">    offset = offset + quantidade;</span>
+<span class="ui-code__ln" data-n="91">    <span class="f">aplicarFiltros</span>();</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Uma requisição de detalhe por personagem.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENTO: letters-assemble (a frase monta as letras ao rolar, dentro da própria seção) -->
+  <section class="section" id="planilha" data-moment="letters-assemble" aria-labelledby="planilha-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="planilha-h">Planilha vira sistema</h2>
+      <p class="mo-la__sub planilha-phone">O Forecast SST e o TaskFlow começaram assim: um controle em planilha que precisava de regras, histórico e permissões.</p>
+      <ul class="rows planilha-rows">
+        <li><span class="rows__name">Forecast SST</span><p>Planilha de orçamento virou propostas com aprovação, auditoria e 4 perfis.</p></li>
+        <li><span class="rows__name">TaskFlow</span><p>Planilhas de tarefas viraram um quadro Kanban com indicadores da equipe.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STACK: diagrama hub + linhas + marquee-row (o segundo momento) como último elemento -->
+  <section class="section stack" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="stack-h">Ferramentas que uso em cada camada</h2>
+          <ul class="rows skills">
+            <li><span class="rows__name">Back-end</span><p>Python, Flask, Spring Boot e Rust</p></li>
+            <li><span class="rows__name">Dados</span><p>Google Sheets API, MySQL, SQLite e SQLAlchemy</p></li>
+            <li><span class="rows__name">Front-end</span><p>HTML, CSS, JavaScript, Tailwind e Chart.js</p></li>
+            <li><span class="rows__name">Qualidade</span><p>pytest, GitHub Actions e Git</p></li>
+          </ul>
+        </div>
+        <ul class="tool-grid span-6 start-7" aria-label="Ferramentas usadas nos projetos">
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/python.svg" alt="" width="40" height="40"></span><span>Python</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall ic-ink" src="assets/icons/flask.svg" alt="" width="31" height="40"></span><span>Flask</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/socket.io.svg" alt="" width="40" height="40"></span><span>Socket.IO</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/google-sheets.svg" alt="" width="30" height="40"></span><span>Google Sheets</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/java.svg" alt="" width="30" height="40"></span><span>Java</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span>Spring Boot</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/mysql.svg" alt="" width="40" height="39"></span><span>MySQL</span></li>
+            <li><span class="ic-tile ic-tile--40 ic-tile--wide"><img class="ic ic-40 ic-wide" src="assets/icons/sqlite.svg" alt="" width="40" height="18"></span><span>SQLite</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/rust.svg" alt="" width="40" height="40"></span><span>Rust</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/javascript.svg" alt="" width="40" height="40"></span><span>JavaScript</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/html.svg" alt="" width="40" height="40"></span><span>HTML</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/css.svg" alt="" width="40" height="40"></span><span>CSS</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-land" src="assets/icons/tailwindcss.svg" alt="" width="40" height="24"></span><span>Tailwind</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/chartjs.svg" alt="" width="35" height="40"></span><span>Chart.js</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/pytest.svg" alt="" width="40" height="40"></span><span>pytest</span></li>
+            <li><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/github-actions.svg" alt="" width="40" height="40"></span><span>GitHub Actions</span></li>
+        </ul>
+      </div>
+      <div data-moment="marquee-row" data-moment-opts='{"speed": 36}' style="margin-top: var(--s-8)">
+        <ul class="mo-mq__track"><li>Python</li><li>Flask</li><li>Socket.IO</li><li>gspread</li><li>pytest</li><li>Spring Boot</li><li>MySQL</li><li>Rust</li><li>JavaScript</li><li>SQLAlchemy</li><li>GitHub Actions</li><li>Groq</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Procuro minha primeira vaga como dev júnior</h2><p class="t-lead">O código dos projetos está no meu GitHub.</p></div>
+        <a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Nicolas</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nicolas Sousa</a>
+          <p class="footer__lede">Desenvolvedor Python júnior. Sistemas web com Flask, tempo real e testes.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Python</h3><ul><li><a href="#forecast">Forecast SST</a></li><li><a href="#nova">NOVA</a></li><li><a href="#inspecao">Inspeção</a></li><li><a href="#taskflow">TaskFlow</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Outras linguagens</h3><ul><li><a href="#veiculos">Veículos</a></li><li><a href="#megastore">MegaStore</a></li><li><a href="#pokedex">Pokédex</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Página</h3><ul><li><a href="#stack">Stack</a></li><li><a href="#top">Início</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nicolas Sousa</span>
+        <div class="socials"></div>
+        <span class="credits">Nomes e logos de produtos pertencem aos seus donos</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ação rápida">
+  <a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="js/hero3d.js" defer></script>
+</body>
+</html>
