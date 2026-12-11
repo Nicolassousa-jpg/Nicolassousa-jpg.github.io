@@ -115,6 +115,7 @@
   }
   .stack .skills > li { grid-template-columns: 9rem minmax(0, 1fr); }
   .stack .skills .rows__name { color: var(--muted); font-size: 14px; }
+  .contact-mail{color:inherit;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -148,10 +149,10 @@
               <a href="#megastore">MegaStore Search<span>Busca em catálogo com Rust</span></a>
               <a href="#pokedex">Pokédex Anos 90<span>Cards a partir de uma API</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="#forecast">
-              <div class="panel"><img class="frame__img" src="img/forecast-validador-640.webp" alt="Fila de aprovações do Forecast SST" loading="lazy"></div>
-              <span class="t-card">Forecast SST</span>
-              <span class="t-small muted">Refeito em 6 Blueprints e 45 testes</span>
+            <a class="menu-card span-3 start-10" href="https://github.com/Nicolassousa-jpg?tab=repositories" target="_blank" rel="noopener">
+              <div class="panel"><img class="frame__img" src="img/taskflow-640.webp" alt="Quadro Kanban do TaskFlow" loading="lazy"></div>
+              <span class="t-card">Todos os repositórios</span>
+              <span class="t-small muted">7 projetos públicos em 4 linguagens</span>
             </a>
           </div>
         </div>
@@ -178,7 +179,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#forecast">Ver os projetos</a></div>
         <p class="hero__proof">Python, Java, Rust e JavaScript, em projetos de trabalho, faculdade e estudo.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Lista dos sete repositórios e o resultado do pytest do Forecast SST, sobre barras de um forecast em 3D">
+      <div class="hero__art span-6 start-7" role="img" aria-label="Lista dos sete repositórios no GitHub, com a linguagem e o estado de cada um, sobre barras em 3D">
         <div class="hero3d" data-hero-3d aria-hidden="true"></div>
         <div class="ly-piece ly-piece--main" aria-hidden="true" data-ui-still>
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Aberto" data-work="Rodando" data-done="Testado">
@@ -198,7 +199,7 @@
               <div class="ui-win__main">
                 <div class="ui-win__cols" aria-hidden="true"><span>Projeto</span><span>O que faz</span><span>Estado</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">FS</span><span class="ui-win__who">Forecast SST</span><span class="ui-win__sub">Orçamento de SST · Flask</span><span class="ui-win__st is-done" data-st>45 testes</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">FS</span><span class="ui-win__who">Forecast SST</span><span class="ui-win__sub">Orçamento de SST · Flask</span><span class="ui-win__st" data-st>Tempo real</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">NV</span><span class="ui-win__who">NOVA</span><span class="ui-win__sub">Assistente com IA · Flask</span><span class="ui-win__st" data-st>Groq</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">IN</span><span class="ui-win__who">Inspeção</span><span class="ui-win__sub">Extintores por QR · Flask</span><span class="ui-win__st" data-st>38 testes</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TF</span><span class="ui-win__who">TaskFlow</span><span class="ui-win__sub">Kanban e API · Flask</span><span class="ui-win__st is-done" data-st>14 testes</span></li>
@@ -213,7 +214,7 @@
         <div class="ly-piece ly-piece--note" aria-hidden="true" data-ui-still>
           <div class="ui ui-notify" data-ui="notify">
             <ul class="ui-notify__list" data-notify-list>
-              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">pytest · forecast-sst<time>CI</time></span><span class="ui-note__body">45 passed, Sheets simulado em memória</span></span></li>
+              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">GitHub · Nicolassousa-jpg<time>hoje</time></span><span class="ui-note__body">7 projetos públicos em Python, Java, Rust e JS</span></span></li>
             </ul>
           </div>
         </div>
@@ -237,8 +238,8 @@
         <div class="grid facts4">
           <div class="span-3"><p class="t-label">Problema</p><p>Forecast em planilhas soltas, sem aprovação nem histórico de quem mudou o quê.</p></div>
           <div class="span-3"><p class="t-label">Solução</p><p>Cada mudança vira uma proposta que o validador aprova ou rejeita na hora.</p></div>
-          <div class="span-3"><p class="t-label">Stack</p><p>Flask em 6 Blueprints, Socket.IO, gspread e pytest.</p></div>
-          <div class="span-3"><p class="t-label">Resultado</p><p>4 perfis, auditoria de cada mudança e 45 testes no CI.</p></div>
+          <div class="span-3"><p class="t-label">Stack</p><p>Flask, Socket.IO, gspread e pytest.</p></div>
+          <div class="span-3"><p class="t-label">Resultado</p><p>4 perfis e auditoria de cada mudança no orçamento.</p></div>
         </div>
       </div>
       <div class="group">
@@ -724,10 +725,11 @@
   <section class="section" id="planilha" data-moment="letters-assemble" aria-labelledby="planilha-h">
     <div class="wrap">
       <h2 class="mo-la__type" id="planilha-h">Planilha vira sistema</h2>
-      <p class="mo-la__sub planilha-phone">O Forecast SST e o TaskFlow começaram assim: um controle em planilha que precisava de regras, histórico e permissões.</p>
+      <p class="mo-la__sub planilha-phone">Três projetos começaram assim: um controle em planilha que precisava de regras, histórico e permissões.</p>
       <ul class="rows planilha-rows">
-        <li><span class="rows__name">Forecast SST</span><p>Planilha de orçamento virou propostas com aprovação, auditoria e 4 perfis.</p></li>
         <li><span class="rows__name">TaskFlow</span><p>Planilhas de tarefas viraram um quadro Kanban com indicadores da equipe.</p></li>
+        <li><span class="rows__name">Inspeção</span><p>Fichas de extintores viraram checklists por QR code com histórico.</p></li>
+        <li><span class="rows__name">Forecast SST</span><p>Planilha de orçamento virou propostas com aprovação.</p></li>
       </ul>
     </div>
   </section>
@@ -775,8 +777,8 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Procuro minha primeira vaga como dev júnior</h2><p class="t-lead">Fale comigo em <a class="link" href="mailto:contatonicolassousa@gmail.com">contatonicolassousa@gmail.com</a> ou no <a class="link" href="https://www.linkedin.com/in/nicolas-de-sousa-oliveira" target="_blank" rel="noopener">LinkedIn</a>. O código dos projetos está no GitHub.</p></div>
-        <a class="btn btn--primary" href="https://github.com/Nicolassousa-jpg" target="_blank" rel="noopener">Abrir meu GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Procuro minha primeira vaga como dev júnior</h2><p class="t-lead">Respondo por e-mail ou pelo LinkedIn: <a class="contact-mail" href="mailto:contatonicolassousa@gmail.com">contatonicolassousa@gmail.com</a></p></div>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:contatonicolassousa@gmail.com">Enviar e-mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://www.linkedin.com/in/nicolas-de-sousa-oliveira" target="_blank" rel="noopener">Abrir LinkedIn</a></div>
       </div>
       <p class="close__word" aria-hidden="true">Nicolas</p>
     </div>
